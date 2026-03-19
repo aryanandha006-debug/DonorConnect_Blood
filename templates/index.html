@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Donor Connect - Request</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #ff6b6b, #ff9a9e);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            color: #e63946;
+            margin-bottom: 25px;
+            font-size: 24px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 18px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        /* Smart Upload Box */
+        .upload-box {
+            background: #fff0f0;
+            border: 2px dashed #ff6b6b;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .upload-box label {
+            color: #e63946;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+
+        .upload-box input[type="file"] {
+            border: none;
+            background: transparent;
+            margin-bottom: 0;
+            padding: 0;
+        }
+
+        /* The "OR" Divider */
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: #888;
+            font-size: 14px;
+            font-weight: bold;
+            margin: 25px 0;
+        }
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #ccc;
+        }
+        .divider:not(:empty)::before { margin-right: .5em; }
+        .divider:not(:empty)::after { margin-left: .5em; }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+        .form-row div {
+            flex: 1;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 70px;
+            margin-bottom: 10px;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #ff6b6b;
+            outline: none;
+            box-shadow: 0 0 5px rgba(255, 107, 107, 0.3);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background: #e63946;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #d62828;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(230, 57, 70, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🩸 Urgent Blood Request</h2>
+
+    <form action="/blood/request" method="POST" enctype="multipart/form-data">
+
+        <div class="upload-box">
+            <label for="request_doc">📸 Option 1: Upload Medical Note</label>
+            <p style="font-size: 12px; color: #666; margin-top: 0;">Our AI will automatically read the details</p>
+            <input type="file" id="request_doc" name="request_image" accept="image/*">
+        </div>
+
+        <div class="divider">OR FILL MANUALLY</div>
+
+        <label>Patient Name</label>
+        <input type="text" name="patient_name" placeholder="Full Name">
+
+        <div class="form-row">
+            <div>
+                <label>Blood Group</label>
+                <select name="blood_group">
+                    <option value="">Select...</option>
+                    <option>A+</option><option>A-</option>
+                    <option>B+</option><option>B-</option>
+                    <option>O+</option><option>O-</option>
+                    <option>AB+</option><option>AB-</option>
+                </select>
+            </div>
+            <div>
+                <label>Patient Age</label>
+                <input type="number" name="patient_age" placeholder="Years">
+            </div>
+        </div>
+
+        <label>Phone Number</label>
+        <input type="tel" name="phone_number" placeholder="e.g. +1 234 567 890">
+
+        <hr style="border: 0; border-top: 1px solid #eee; margin-bottom: 20px; margin-top: 10px;">
+
+        <label for="details">Additional Notes / Hospital Details</label>
+        <textarea id="details" name="requester_details" placeholder="Add specific instructions, location, or urgency..."></textarea>
+
+        <button type="submit">Submit Request</button>
+    </form>
+</div>
+
+</body>
+</html>

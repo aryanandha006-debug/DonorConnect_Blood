@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Matching Donors</title>
+
+<style>
+body{
+    font-family: Arial;
+    background: linear-gradient(135deg,#ff6b6b,#ff9a9e);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+}
+.container{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    width:400px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.2);
+    text-align:center;
+}
+h2{
+    color:#e63946;
+}
+ul{
+    list-style:none;
+    padding:0;
+}
+li{
+    background:#ffe5e5;
+    margin:10px 0;
+    padding:10px;
+    border-radius:8px;
+    text-align:left;
+}
+a{
+    display:inline-block;
+    margin-top:15px;
+    padding:10px 15px;
+    background:#e63946;
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h2>🩸 Matching Donors</h2>
+
+{% if donors %}
+<ul>
+{% for donor in donors %}
+<li>
+<b>{{ donor.name }}</b><br>
+Blood Group: {{ donor.blood_group }}<br>
+Phone: {{ donor.phone }}
+</li>
+{% endfor %}
+</ul>
+{% else %}
+<p>No donors found nearby.</p>
+{% endif %}
+
+<a href="/">Back</a>
+</div>
+</body>
+</html>
