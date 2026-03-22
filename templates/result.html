@@ -4,45 +4,90 @@
 <title>Matching Donors</title>
 
 <style>
-body{
-    font-family: Arial;
-    background: linear-gradient(135deg,#ff6b6b,#ff9a9e);
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    height:100vh;
-    margin:0;
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff6b6b, #ff9a9e);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px; /* Added padding so it doesn't touch screen edges on small monitors */
 }
-.container{
-    background:white;
-    padding:30px;
-    border-radius:15px;
-    width:400px;
-    box-shadow:0 8px 20px rgba(0,0,0,0.2);
-    text-align:center;
+.container {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    width: 450px; /* Slightly wider to accommodate text */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    text-align: center;
 }
-h2{
-    color:#e63946;
+h2 {
+    color: #e63946;
+    margin-top: 0;
 }
-ul{
-    list-style:none;
-    padding:0;
+.summary-box {
+    background: #fdf0f0;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    text-align: left;
+    border: 1px solid #fad4d4;
 }
-li{
-    background:#ffe5e5;
-    margin:10px 0;
-    padding:10px;
-    border-radius:8px;
-    text-align:left;
+.summary-box p {
+    margin: 5px 0;
+    color: #333;
 }
-a{
-    display:inline-block;
-    margin-top:15px;
-    padding:10px 15px;
-    background:#e63946;
-    color:white;
-    text-decoration:none;
-    border-radius:8px;
+.ai-box {
+    background-color: #f8f9fa;
+    border-left: 4px solid #e63946;
+    padding: 15px;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 20px;
+    text-align: left;
+}
+.ai-box h4 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: #333;
+    font-size: 14px;
+}
+.ai-box p {
+    color: #555;
+    font-family: monospace;
+    font-size: 13px;
+    margin: 0;
+    white-space: pre-wrap; /* Keeps line breaks from the raw text */
+}
+ul {
+    list-style: none;
+    padding: 0;
+}
+li {
+    background: #ffe5e5;
+    margin: 10px 0;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: left;
+    border-left: 4px solid #ff6b6b;
+}
+li b {
+    color: #d90429;
+    font-size: 18px;
+}
+a.back-btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 25px;
+    background: #e63946;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+a.back-btn:hover {
+    background: #d90429;
 }
 </style>
 
@@ -51,23 +96,40 @@ a{
 
 <div class="container">
 
-<h2>🩸 Matching Donors</h2>
+    <h2>🩸 Match Results</h2>
 
-{% if donors %}
-<ul>
-{% for donor in donors %}
-<li>
-<b>{{ donor.name }}</b><br>
-Blood Group: {{ donor.blood_group }}<br>
-Phone: {{ donor.phone }}
-</li>
-{% endfor %}
-</ul>
-{% else %}
-<p>No donors found nearby.</p>
-{% endif %}
+    <div class="summary-box">
+        <p><b>Patient Name:</b> {{ patient }}</p>
+        <p><b>Required Blood:</b> <span style="color: #e63946; font-weight: bold; font-size: 18px;">{{ requested_group }}</span></p>
+    </div>
 
-<a href="/">Back</a>
+    {% if extracted_text %}
+    <div class="ai-box">
+        <h4>🤖 AI Extracted Medical Note:</h4>
+        <p>{{ extracted_text }}</p>
+    </div>
+    {% endif %}
+
+    {% if donors %}
+    <h3 style="text-align: left; color: #333; margin-bottom: 10px; font-size: 16px;">Eligible Donors Found:</h3>
+    <ul>
+        {% for donor in donors %}
+        <li>
+            <b>{{ donor.name }}</b><br>
+            <span style="color: #555; font-size: 14px;">Blood Group: <b>{{ donor.blood_group }}</b></span><br>
+            <span style="color: #555; font-size: 14px;">Phone: {{ donor.phone }}</span>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <div style="background: #fff3cd; padding: 15px; border-radius: 8px; color: #856404; margin-top: 20px;">
+        <p style="margin: 0;"><b>No eligible donors found.</b><br>Either the database is empty, or no matching donors passed the 3-month gap rule.</p>
+    </div>
+    {% endif %}
+
+    <a href="/" class="back-btn">← Back to Request Form</a>
+
 </div>
+
 </body>
 </html>

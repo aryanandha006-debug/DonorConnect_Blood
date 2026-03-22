@@ -3,150 +3,52 @@
 <head>
     <meta charset="UTF-8">
     <title>Donor Connect - Request</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <style>
-        body {
-            font-family: 'Segoe UI', Arial, sans-serif;
-            background: linear-gradient(135deg, #ff6b6b, #ff9a9e);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            padding: 20px;
-        }
-
-        .container {
-            background: white;
-            padding: 35px;
-            border-radius: 15px;
-            width: 100%;
-            max-width: 420px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
-        }
-
-        h2 {
-            text-align: center;
-            color: #e63946;
-            margin-bottom: 25px;
-            font-size: 24px;
-        }
-
-        label {
-            display: block;
-            font-weight: bold;
-            color: #333;
-            margin-bottom: 5px;
-        }
-
-        input, select, textarea {
-            width: 100%;
-            padding: 12px;
-            margin-bottom: 18px;
-            border-radius: 8px;
-            border: 1px solid #ccc;
-            font-size: 14px;
-            box-sizing: border-box;
-        }
-
-        /* Smart Upload Box */
-        .upload-box {
-            background: #fff0f0;
-            border: 2px dashed #ff6b6b;
-            padding: 15px;
-            border-radius: 10px;
-            text-align: center;
-            margin-bottom: 10px;
-        }
-
-        .upload-box label {
-            color: #e63946;
-            cursor: pointer;
-            margin-bottom: 10px;
-        }
-
-        .upload-box input[type="file"] {
-            border: none;
-            background: transparent;
-            margin-bottom: 0;
-            padding: 0;
-        }
-
-        /* The "OR" Divider */
-        .divider {
-            display: flex;
-            align-items: center;
-            text-align: center;
-            color: #888;
-            font-size: 14px;
-            font-weight: bold;
-            margin: 25px 0;
-        }
-        .divider::before, .divider::after {
-            content: '';
-            flex: 1;
-            border-bottom: 1px solid #ccc;
-        }
-        .divider:not(:empty)::before { margin-right: .5em; }
-        .divider:not(:empty)::after { margin-left: .5em; }
-
-        .form-row {
-            display: flex;
-            gap: 15px;
-        }
-        .form-row div {
-            flex: 1;
-        }
-
-        textarea {
-            resize: vertical;
-            min-height: 70px;
-            margin-bottom: 10px;
-        }
-
-        input:focus, select:focus, textarea:focus {
-            border-color: #ff6b6b;
-            outline: none;
-            box-shadow: 0 0 5px rgba(255, 107, 107, 0.3);
-        }
-
-        button {
-            width: 100%;
-            padding: 14px;
-            border: none;
-            border-radius: 10px;
-            background: #e63946;
-            color: white;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.3s;
-            margin-top: 10px;
-        }
-
-        button:hover {
-            background: #d62828;
-            transform: translateY(-1px);
-            box-shadow: 0 4px 10px rgba(230, 57, 70, 0.4);
-        }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: linear-gradient(135deg, #ff6b6b, #ff9a9e); display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 20px; }
+        .container { background: white; padding: 35px; border-radius: 15px; width: 100%; max-width: 450px; box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+        h2 { text-align: center; color: #e63946; margin-bottom: 25px; }
+        label { display: block; font-weight: bold; color: #333; margin-bottom: 5px; }
+        input, select, textarea { width: 100%; padding: 12px; margin-bottom: 18px; border-radius: 8px; border: 1px solid #ccc; font-size: 14px; box-sizing: border-box; }
+        .form-row { display: flex; gap: 15px; }
+        .form-row div { flex: 1; }
+        
+        /* Highlighted AI Box */
+        .ai-upload-box { background: #e8f4fd; padding: 15px; border-radius: 10px; border: 2px dashed #4a90e2; margin-bottom: 15px; }
+        
+        .location-container { background: #fdf2f2; padding: 15px; border-radius: 10px; border: 1px solid #fad4d4; margin-bottom: 18px; }
+        .search-row { display: flex; gap: 10px; margin-bottom: 10px; }
+        .gps-btn { background: #4a90e2 !important; margin-top: 0 !important; font-size: 14px !important; padding: 10px !important; }
+        #location_status { font-size: 12px; font-weight: bold; margin-top: 5px; }
+        
+        button { width: 100%; padding: 14px; border: none; border-radius: 10px; background: #e63946; color: white; font-size: 16px; font-weight: bold; cursor: pointer; transition: 0.3s; margin-top: 10px; }
+        button:hover { background: #d62828; transform: translateY(-1px); }
+        #map { height: 200px; width: 100%; margin-top: 15px; border-radius: 8px; display: none; z-index: 1; }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <h2>🩸 Urgent Blood Request</h2>
+    <h2>🩸 Emergency Blood Request</h2>
 
     <form action="/blood/request" method="POST" enctype="multipart/form-data">
+        
+        <input type="hidden" id="latitude" name="latitude">
+        <input type="hidden" id="longitude" name="longitude">
 
-        <div class="upload-box">
-            <label for="request_doc">📸 Option 1: Upload Medical Note</label>
-            <p style="font-size: 12px; color: #666; margin-top: 0;">Our AI will automatically read the details</p>
-            <input type="file" id="request_doc" name="request_image" accept="image/*">
+        <div class="ai-upload-box">
+            <label for="request_doc" style="color: #2c3e50;">🚀 Fast Route: Upload Prescription</label>
+            <p style="font-size: 11px; color: #666; margin-top: 0;">Our AI will automatically extract patient details, blood group, and contact info.</p>
+            <input type="file" id="request_doc" name="request_image" accept="image/*" style="margin-bottom: 0;">
         </div>
 
-        <div class="divider">OR FILL MANUALLY</div>
+        <p style="text-align: center; color: #999; font-size: 12px; font-weight: bold;">— OR ENTER MANUALLY —</p>
 
         <label>Patient Name</label>
         <input type="text" name="patient_name" placeholder="Full Name">
+
+        <label>Hospital Name</label>
+        <input type="text" name="hospital_name" placeholder="e.g. Apollo Hospital">
 
         <div class="form-row">
             <div>
@@ -166,16 +68,92 @@
         </div>
 
         <label>Phone Number</label>
-        <input type="tel" name="phone_number" placeholder="e.g. +1 234 567 890">
+        <input type="tel" name="phone_number" placeholder="Contact Number">
 
-        <hr style="border: 0; border-top: 1px solid #eee; margin-bottom: 20px; margin-top: 10px;">
+        <div class="location-container">
+            <label>📍 Dispatch Location</label>
+            <div class="search-row">
+                <input type="text" id="address_input" placeholder="Type location (e.g. Kochi)" style="margin-bottom: 0;">
+                <button type="button" onclick="searchAddress()" style="width: auto; padding: 10px;">Find</button>
+            </div>
+            <p style="text-align: center; margin: 5px 0; font-size: 12px; color: #999;">— OR —</p>
+            <button type="button" class="gps-btn" onclick="getLocation()">Use Current GPS</button>
+            <div id="location_status" style="color: #666;">No location selected</div>
+            
+            <div id="map"></div>
+            <p id="drag_hint" style="font-size: 11px; color: #d62828; display: none; margin-top: 5px; text-align: center;">Drag the red pin to fine-tune exact position.</p>
+        </div>
 
-        <label for="details">Additional Notes / Hospital Details</label>
-        <textarea id="details" name="requester_details" placeholder="Add specific instructions, location, or urgency..."></textarea>
-
-        <button type="submit">Submit Request</button>
+        <button type="submit">Process Request</button>
     </form>
 </div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+    let map = null;
+    let marker = null;
+
+    function loadMap(lat, lon, successMsg) {
+        const status = document.getElementById('location_status');
+        document.getElementById('latitude').value = lat;
+        document.getElementById('longitude').value = lon;
+        status.innerText = successMsg;
+        status.style.color = "green";
+        document.getElementById('map').style.display = "block";
+        document.getElementById('drag_hint').style.display = "block";
+
+        if (!map) {
+            map = L.map('map').setView([lat, lon], 15);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap contributors'
+            }).addTo(map);
+            marker = L.marker([lat, lon], { draggable: true }).addTo(map);
+            marker.on('dragend', function(event) {
+                const position = marker.getLatLng();
+                document.getElementById('latitude').value = position.lat;
+                document.getElementById('longitude').value = position.lng;
+                status.innerText = `✅ Pin adjusted: ${position.lat.toFixed(4)}, ${position.lng.toFixed(4)}`;
+            });
+        } else {
+            map.setView([lat, lon], 15);
+            marker.setLatLng([lat, lon]);
+        }
+        setTimeout(() => map.invalidateSize(), 100);
+    }
+
+    function searchAddress() {
+        const query = document.getElementById('address_input').value;
+        const status = document.getElementById('location_status');
+        if (!query) return alert("Please type an address.");
+        status.innerText = "Searching...";
+        status.style.color = "#d62828";
+
+        fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${query}`)
+            .then(res => res.json())
+            .then(data => {
+                if (data.length > 0) {
+                    loadMap(data[0].lat, data[0].lon, `✅ Found: ${data[0].display_name.split(',')[0]}`);
+                } else {
+                    status.innerText = "❌ Location not found.";
+                }
+            });
+    }
+
+    function getLocation() {
+        const status = document.getElementById('location_status');
+        if (!navigator.geolocation) {
+            status.innerText = "GPS not supported by browser.";
+            return;
+        }
+        status.innerText = "Fetching GPS...";
+        status.style.color = "#d62828";
+        navigator.geolocation.getCurrentPosition((pos) => {
+            loadMap(pos.coords.latitude, pos.coords.longitude, "✅ GPS Location Fixed");
+        }, () => {
+            status.innerText = "❌ GPS Access Denied";
+        });
+    }
+</script>
 
 </body>
 </html>
